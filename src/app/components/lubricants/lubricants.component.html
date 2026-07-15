@@ -1,0 +1,24 @@
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-kicker mb-1">Checkout</p>
+      <h2 class="section-title">Our Lubricant Products</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3" *ngFor="let product of products">
+        <div class="card h-100 border-0 shadow-sm text-center p-3 product-card">
+          <div class="product-icon mx-auto mb-3">
+            <i class="bi {{ product.icon }}"></i>
+          </div>
+          <h6 class="fw-bold text-goil-navy-title">{{ product.name }}</h6>
+          <p class="text-secondary small">{{ product.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="#" class="btn btn-goil">View all products</a>
+    </div>
+  </div>
+</section>

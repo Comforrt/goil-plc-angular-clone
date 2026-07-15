@@ -1,0 +1,41 @@
+<section class="py-5 bg-goil-gray">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-kicker mb-1">Read Our</p>
+      <h2 class="section-title">News</h2>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4" *ngFor="let item of newsItems">
+        <div class="card h-100 border-0 shadow-sm news-card">
+          <div class="news-date-badge">
+            <span class="fw-bold fs-5">{{ item.day }}</span>
+            <span class="d-block text-uppercase small">{{ item.month }}</span>
+          </div>
+          <div class="card-body">
+            <h5 class="fw-bold text-goil-navy-title">{{ item.title }}</h5>
+            <p class="text-secondary small">{{ item.excerpt }}</p>
+            <a href="{{ item.link }}" class="fw-semibold text-goil-red">Read More &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center">
+        <h5 class="fw-bold text-goil-navy-title mb-3">Subscribe to our newsletter</h5>
+        <form class="d-flex gap-2" (ngSubmit)="subscribe()">
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Enter your email address"
+            [(ngModel)]="email"
+            name="email"
+            required
+          />
+          <button type="submit" class="btn btn-goil text-nowrap">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

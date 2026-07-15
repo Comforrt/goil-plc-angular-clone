@@ -1,0 +1,21 @@
+<section class="py-5 bg-goil-gray">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-kicker mb-1">Checkout</p>
+      <h2 class="section-title">Our Services</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" *ngFor="let service of services">
+        <div class="card h-100 border-0 shadow-sm service-card text-center p-4">
+          <div class="service-icon mx-auto mb-3">
+            <i class="bi {{ service.icon }}"></i>
+          </div>
+          <h5 class="fw-bold text-goil-navy-title">{{ service.title }}</h5>
+          <p class="text-secondary small">{{ service.description }}</p>
+          <a href="{{ service.link }}" class="fw-semibold text-goil-red mt-auto">View more &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

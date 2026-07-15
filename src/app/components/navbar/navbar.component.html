@@ -1,0 +1,77 @@
+<!-- Top utility bar -->
+<div class="d-none d-lg-flex justify-content-between align-items-center px-4 py-1 bg-goil-navy text-white small">
+  <div class="d-flex gap-2">
+    <button
+      class="btn btn-sm"
+      [class.btn-goil]="audience === 'individual'"
+      [class.text-white]="audience !== 'individual'"
+      (click)="setAudience('individual')"
+    >
+      INDIVIDUAL
+    </button>
+    <button
+      class="btn btn-sm"
+      [class.btn-goil]="audience === 'corporate'"
+      [class.text-white]="audience !== 'corporate'"
+      (click)="setAudience('corporate')"
+    >
+      CORPORATE
+    </button>
+    <span class="align-self-center ms-3 text-uppercase" style="letter-spacing:1px;">ISO 9001 &nbsp;|&nbsp; ISO 14001</span>
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+    <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+    <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+    <a href="#" class="text-white"><i class="bi bi-youtube"></i></a>
+    <a href="#" class="text-white"><i class="bi bi-twitter-x"></i></a>
+    <a href="#" class="btn btn-sm btn-outline-light ms-2">FIND A STATION</a>
+  </div>
+</div>
+
+<!-- Main navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold text-goil-red fs-3" href="#">GOIL <span class="text-goil-navy">PLC</span></a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
+        <li class="nav-item" *ngFor="let item of navLinks" [class.dropdown]="item.children">
+          <a
+            *ngIf="!item.children"
+            class="nav-link fw-semibold text-uppercase small"
+            href="{{ item.link }}"
+          >{{ item.label }}</a>
+
+          <ng-container *ngIf="item.children">
+            <a
+              class="nav-link dropdown-toggle fw-semibold text-uppercase small"
+              href="{{ item.link }}"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >{{ item.label }}</a>
+            <ul class="dropdown-menu">
+              <li *ngFor="let child of item.children">
+                <a class="dropdown-item" href="{{ child.link }}">{{ child.label }}</a>
+              </li>
+            </ul>
+          </ng-container>
+        </li>
+      </ul>
+      <a href="#" class="btn btn-goil ms-lg-3 mt-3 mt-lg-0 text-uppercase small d-lg-none">Find a Station</a>
+    </div>
+  </div>
+</nav>

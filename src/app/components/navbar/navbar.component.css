@@ -1,0 +1,12 @@
+.nav-link {
+  color: var(--goil-navy);
+}
+
+.nav-link:hover,
+.dropdown-item:hover {
+  color: var(--goil-red);
+}
+
+.dropdown-menu {
+  border-top: 3px solid var(--goil-red);
+}
